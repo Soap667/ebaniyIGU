@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мониторинг МСК ИГУ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        <!-- Левая панель управления -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <h2>📊 МСК ИГУ</h2>
+                <span class="status-badge" id="statusBadge">Ожидание файла</span>
+            </div>
+
+            <div class="control-section">
+                <h3>Загрузить CSV датасет</h3>
+                <input type="file" id="csvFileInput" accept=".csv" class="file-input">
+            </div>
+
+            <div class="control-section">
+                <h3>Поиск по тексту</h3>
+                <input type="text" id="searchFilter" placeholder="Введите ключевое слово..." disabled>
+            </div>
+
+            <div class="control-section">
+                <h3>Минимум просмотров</h3>
+                <div class="range-wrapper">
+                    <input type="range" id="viewsFilter" min="0" max="100" value="0" disabled>
+                    <span id="viewsValue">0</span>
+                </div>
+            </div>
+
+            <div class="control-section">
+                <h3>Быстрые выборки</h3>
+                <div class="action-buttons" id="quickButtons">
+                    <button class="btn-tab active" data-type="Все" disabled>Все события</button>
+                </div>
+            </div>
+            
+            <button id="resetBtn" class="btn-danger" disabled>Сбросить все</button>
+        </aside>
+
+        <!-- Правая аналитическая панель -->
+        <main class="main-viewport">
+            <!-- Сводные индикаторы (KPI) -->
+            <section class="kpi-grid">
+                <div class="kpi-card">
+                    <p>Событий отображено</p>
+                    <h3 id="kpiCount">0</h3>
+                </div>
+                <div class="kpi-card">
+                    <p>Общий охват (Просмотры)</p>
+                    <h3 id="kpiViews">0</h3>
+                </div>
+                <div class="kpi-card">
+                    <p>Сумма реакций (Лайки)</p>
+                    <h3 id="kpiLikes">0</h3>
+                </div>
+                <div class="kpi-card">
+                    <p>Средний ER %</p>
+                    <h3 id="kpiAvgEr">0%</h3>
+                </div>
+            </section>
+
+            <!-- Аналитические масштабируемые графики -->
+            <section class="charts-grid">
+                <div class="chart-tile">
+                    <div class="tile-header">
+                        <h4>Доли категорий мероприятий</h4>
+                        <button class="btn-export" onclick="downloadChart('pieChart', 'структура_мероприятий')">💾 Скачать PNG</button>
+                    </div>
+                    <div class="canvas-container">
+                        <canvas id="pieChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-tile">
+                    <div class="tile-header">
+                        <h4>Суммарные просмотры по типам</h4>
+                        <button class="btn-export" onclick="downloadChart('barChartViews', 'просмотры_мероприятий')">💾 Скачать PNG</button>
+                    </div>
+                    <div class="canvas-container">
+                        <canvas id="barChartViews"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-tile">
+                    <div class="tile-header">
+                        <h4>Коэффициент вовлеченности (ER%)</h4>
+                        <button class="btn-export" onclick="downloadChart('barChartEr', 'вовлеченность_ER')">💾 Скачать PNG</button>
+                    </div>
+                    <div class="canvas-container">
+                        <canvas id="barChartEr"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-tile">
+                    <div class="tile-header">
+                        <h4>Топ востребованных локаций</h4>
+                        <button class="btn-export" onclick="downloadChart('barChartLoc', 'топ_локаций_ИГУ')">💾 Скачать PNG</button>
+                    </div>
+                    <div class="canvas-container">
+                        <canvas id="barChartLoc"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Интерактивный реестр данных -->
+            <section class="table-tile">
+                <div class="table-header">
+                    <h4>Реестр проанализированных мероприятий</h4>
+                </div>
+                <div class="table-scroll">
+                    <table id="eventsTable">
+                        <thead>
+                            <tr>
+                                <th>Категория</th>
+                                <th>Дата и время</th>
+                                <th>Место проведения</th>
+                                <th>Лайки</th>
+                                <th>Репосты</th>
+                                <th>Просмотры</th>
+                                <th>ER %</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
